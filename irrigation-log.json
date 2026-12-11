@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-10-07",
-    "time": "10:02",
-    "decision": "SKIP",
-    "reason": "fora da janela de rega (04:00-11:00 Lisboa (inicio +420min)) - cron atrasado pelo GitHub Actions",
-    "zones_watered": [],
-    "total_duration_min": 0
-  },
-  {
     "date": "2026-10-08",
     "time": "03:00",
     "utc_time": "03:00",
@@ -2479,5 +2471,61 @@
     "reason": "fora da janela de rega (04:00-11:00 Lisboa (inicio +420min)) - cron atrasado pelo GitHub Actions",
     "zones_watered": [],
     "total_duration_min": 0
+  },
+  {
+    "date": "2026-12-11",
+    "time": "04:22",
+    "utc_time": "04:22",
+    "decision": "NORMAL",
+    "rain_48h_mm": 0,
+    "forecast_12h_mm": 0.0,
+    "forecast_prob_pct": 0,
+    "dry_days": 11,
+    "et0_mm": 1.03,
+    "et0_accum_mm": 1.03,
+    "et0_threshold_mm": 8.0,
+    "skip_reason": "inverno_rega",
+    "zones_watered": [
+      "norte",
+      "oliveira",
+      "cozinha",
+      "entrada"
+    ],
+    "zones": [
+      {
+        "name": "norte",
+        "channel": 1,
+        "duration_min": 5.0,
+        "completed": true
+      },
+      {
+        "name": "oliveira",
+        "channel": 0,
+        "duration_min": 5.0,
+        "completed": true
+      },
+      {
+        "name": "cozinha",
+        "channel": 1,
+        "duration_min": 5.0,
+        "completed": true
+      },
+      {
+        "name": "entrada",
+        "channel": 0,
+        "duration_min": 5.0,
+        "completed": true
+      }
+    ],
+    "total_duration_min": 20.0,
+    "config_used": {
+      "zones": {
+        "norte": 5,
+        "oliveira": 5,
+        "cozinha": 5,
+        "entrada": 5
+      },
+      "start_time": "04:00"
+    }
   }
 ]
