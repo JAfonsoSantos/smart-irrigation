@@ -151,10 +151,21 @@ def decide(weather, last_water_date=None, et0_threshold=8.0, reset_rain_mm=5.0):
     # so rega com MAIS de 7 dias seguidos sem chuva, e so 5 min por zona.
     if datetime.date.today().month in WINTER_MONTHS:
         rain_today = daily["precipitation_sum"][today_idx] or 0
+        # Dias desde a ultima rega (dez 2026: regou 6 dias seguidos porque os "dias sem chuva"
+        # continuavam a contar depois de regar). A rega conta como "chuva": depois de regar,
+        # so volta a regar com MAIS de 7 dias desde essa rega.
+        dias_desde_rega = None
+        if last_water_date:
+            try:
+                dias_desde_rega = (datetime.date.today() - datetime.date.fromisoformat(last_water_date)).days
+            except Exception:
+                dias_desde_rega = None
         if rain_48h >= 1 or (rain_today >= 1 and forecast_probability >= 50):
             decision, factor, skip_reason = "SKIP", 0.0, "chuva"
         elif dry_days <= WINTER_MIN_DRY_DAYS:
             decision, factor, skip_reason = "SKIP", 0.0, "inverno"
+        elif dias_desde_rega is not None and dias_desde_rega <= WINTER_MIN_DRY_DAYS:
+            decision, factor, skip_reason = "SKIP", 0.0, "inverno_intervalo"
         else:
             decision, factor, skip_reason = "NORMAL", 1.0, "inverno_rega"
         return {
@@ -165,6 +176,7 @@ def decide(weather, last_water_date=None, et0_threshold=8.0, reset_rain_mm=5.0):
             "et0_accum": round(et0_accum, 2) if et0_accum is not None else None,
             "et0_threshold": et0_threshold,
             "fixed_min": WINTER_ZONE_MIN if decision == "NORMAL" else None,
+            "dias_desde_rega": dias_desde_rega, "ultima_rega": last_water_date,
         }
     if rain_48h > 5 or (forecast_probability > 70 and rain_forecast_12h > 3):
         decision = "SKIP"
@@ -384,6 +396,9 @@ def build_daily_email(plan, zones_detail, total_minutes, start, teste=False):
     elif plan["decision"] == "SKIP" and reason == "inverno":
         motivo = (f"Regra de inverno (nov-mar): so rega com mais de {WINTER_MIN_DRY_DAYS} dias seguidos sem chuva. "
                   f"Hoje: {_fmt(plan.get('dry_days'))} dias sem chuva.")
+    elif plan["decision"] == "SKIP" and reason == "inverno_intervalo":
+        motivo = (f"Regra de inverno: regou ha {plan.get('dias_desde_rega')} dias ({plan.get('ultima_rega')}). "
+                  f"So volta a regar com mais de {WINTER_MIN_DRY_DAYS} dias desde a ultima rega e sem chuva.")
     elif plan["decision"] == "NORMAL" and reason == "inverno_rega":
         motivo = (f"Regra de inverno: {_fmt(plan.get('dry_days'))} dias seguidos sem chuva (mais de "
                   f"{WINTER_MIN_DRY_DAYS}) -> rega curta de {WINTER_ZONE_MIN} min por zona.")
