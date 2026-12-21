@@ -1,13 +1,5 @@
 [
   {
-    "date": "2026-10-18",
-    "time": "17:40",
-    "decision": "SKIP",
-    "reason": "fora da janela de rega (04:00-11:00 Lisboa (inicio +420min)) - cron atrasado pelo GitHub Actions",
-    "zones_watered": [],
-    "total_duration_min": 0
-  },
-  {
     "date": "2026-10-19",
     "time": "03:00",
     "utc_time": "03:00",
@@ -2270,6 +2262,32 @@
     "dry_days": 0,
     "et0_mm": 1.43,
     "et0_accum_mm": 1.43,
+    "et0_threshold_mm": 8.0,
+    "skip_reason": "chuva",
+    "zones_watered": [],
+    "zones": [],
+    "total_duration_min": 0.0,
+    "config_used": {
+      "zones": {
+        "norte": 5,
+        "oliveira": 5,
+        "cozinha": 5,
+        "entrada": 5
+      },
+      "start_time": "04:00"
+    }
+  },
+  {
+    "date": "2026-12-21",
+    "time": "04:01",
+    "utc_time": "04:01",
+    "decision": "SKIP",
+    "rain_48h_mm": 32.0,
+    "forecast_12h_mm": 2.75,
+    "forecast_prob_pct": 95,
+    "dry_days": 0,
+    "et0_mm": 0.58,
+    "et0_accum_mm": 0.58,
     "et0_threshold_mm": 8.0,
     "skip_reason": "chuva",
     "zones_watered": [],
